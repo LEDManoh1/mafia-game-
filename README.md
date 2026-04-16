@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mafia - Social Deduction Game
+
+A full-stack multiplayer Mafia game built with Next.js, Socket.io, and Tailwind CSS.
+
+## Features
+- **Real-time Multiplayer**: Powered by Socket.io.
+- **Dynamic Phases**: Night (Actions), Day (Discussion), Voting.
+- **Role Assignment**: Mafia, Detective, and Civilian roles.
+- **Modern UI**: Dark theme, Framer Motion animations, and responsive design.
+- **Lobby System**: Create or join rooms with unique codes.
+
+## Tech Stack
+- **Framework**: Next.js (App Router)
+- **Styling**: Tailwind CSS
+- **Real-time**: Socket.io
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Notifications**: React Hot Toast
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- npm
 
+### Installation
+1. Clone the repository or navigate to the project folder.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running Locally
+To run the project with the custom Socket.io server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+The game will be available at `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Vercel / Netlify
+As mentioned in the implementation plan, Vercel and Netlify do not support persistent WebSockets natively. For production, you have two main options:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Self-Host**: Deploy to a platform that supports persistent Node.js processes (e.g., Railway, Heroku, Render, or a VPS).
+2. **Websocket Service**: Refactor the `socket-context` to use a service like Pusher or Ably.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For this version, the `start` script is configured to run the custom server using `ts-node`:
+```bash
+npm run build
+npm run start
+```
